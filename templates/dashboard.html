@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible App - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #2c5f2e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 20px;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .navbar-links a:hover {
+            background-color: #1e4220;
+        }
+
+        .navbar-links a.active {
+            background-color: #1e4220;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            font-size: 22px;
+            color: #2c5f2e;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* VERSE CARD */
+        .verse-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border-left: 5px solid #2c5f2e;
+        }
+
+        .verse-card h2 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .verse-text {
+            font-size: 20px;
+            color: #333;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .verse-reference {
+            font-size: 14px;
+            color: #2c5f2e;
+            font-weight: 600;
+        }
+
+        /* BOOKMARK BUTTON */
+        .bookmark-btn {
+            margin-top: 15px;
+            background: none;
+            border: 1px solid #2c5f2e;
+            color: #2c5f2e;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .bookmark-btn:hover {
+            background-color: #2c5f2e;
+            color: white;
+        }
+
+        /* REFLECTION CARD */
+        .reflection-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .reflection-card h2 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reflection-card textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Segoe UI', sans-serif;
+            resize: vertical;
+            min-height: 120px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .reflection-card textarea:focus {
+            border-color: #2c5f2e;
+        }
+
+        .save-btn {
+            margin-top: 12px;
+            background-color: #2c5f2e;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .save-btn:hover {
+            background-color: #1e4220;
+        }
+
+        /* ALERT */
+        .alert {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            color: #2c5f2e;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background-color: #fde8e8;
+            color: #c0392b;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>✝️ Bible App</h1>
+        <div class="navbar-links">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/reflections">Reflections</a>
+            <a href="/bookmarks">Bookmarks</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <p class="welcome">Hello, {{ session['username'] }}! 👋</p>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- VERSE CARD -->
+        <<div class="verse-card">
+            <h2>📖 Verse of the Day</h2>
+            <p class="verse-text">"{{ verse.text }}"</p>
+            <p class="verse-reference">— {{ verse.reference }}</p>
+
+            <!-- BOOKMARK FORM -->
+            <form method="POST">
+                <input type="hidden" name="action" value="bookmark">
+                <input type="hidden" name="verse" value="For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.">
+                <input type="hidden" name="reference" value="John 3:16">
+                <button type="submit" class="bookmark-btn">⭐ Bookmark this verse</button>
+            </form>
+        </div>
+
+        <!-- REFLECTION CARD -->
+        <div class="reflection-card">
+            <h2>✏️ My Reflection</h2>
+            <form method="POST">
+                <input type="hidden" name="action" value="reflect">
+                <input type="hidden" name="verse" value="For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.">
+                <textarea name="reflection" placeholder="Write your reflection here..."></textarea>
+                <br>
+                <button type="submit" class="save-btn">💾 Save Reflection</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
